@@ -1,0 +1,11 @@
+<aside class="toast" role="alert" aria-live="assertive">
+  <p class="toast-message">{{ message() }}</p>
+  <button
+    type="button"
+    class="toast-close-button"
+    (click)="onClose()"
+    [attr.aria-label]="closeLabel()"
+  >
+    x
+  </button>
+</aside>

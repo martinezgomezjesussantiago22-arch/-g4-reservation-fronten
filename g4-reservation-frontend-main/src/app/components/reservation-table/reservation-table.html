@@ -1,0 +1,58 @@
+<section class="reservation-table-container">
+  <h2>Listado de reservas</h2>
+  <button type="button" class="new-reservation-button" routerLink="/reservas/new">
+    Crear nueva reserva
+  </button>
+
+  @if (isLoading()) {
+    <p class="status-message" aria-live="polite">Cargando reservas...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message" aria-live="assertive">{{ errorMessage() }}</p>
+  }
+
+  @if (!isLoading() && hasReservations()) {
+    <table class="reservation-table">
+      <caption class="visually-hidden">Tabla con reservas y acciones de cancelacion</caption>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Hora</th>
+          <th scope="col">Servicio</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reservation of reservations(); track reservation.id) {
+          <tr>
+            <td>{{ reservation.id }}</td>
+            <td>{{ reservation.clientName }}</td>
+            <td>{{ reservation.date }}</td>
+            <td>{{ reservation.time }}</td>
+            <td>{{ reservation.service }}</td>
+            <td>{{ reservation.status }}</td>
+            <td>
+              <button
+                type="button"
+                class="cancel-button"
+                (click)="cancelReservation(reservation.id)"
+                [disabled]="reservation.status === 'CANCELLED'"
+                [attr.aria-label]="'Cancelar reserva de ' + reservation.clientName"
+              >
+                Cancelar
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (isEmpty()) {
+    <p class="status-message">No hay reservas registradas.</p>
+  }
+</section>

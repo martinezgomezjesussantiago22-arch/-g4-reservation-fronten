@@ -1,0 +1,78 @@
+.reservation-form-container {
+  margin-top: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid #d8e3f2;
+  box-shadow: 0 8px 20px rgba(14, 43, 81, 0.08);
+}
+
+.reservation-form-container h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #153763;
+}
+
+.reservation-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 600;
+  color: #254a74;
+}
+
+.field input,
+.field select {
+  border: 1px solid #c8d7eb;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  background-color: #f9fbff;
+  color: #163456;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #2f80ed;
+  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.15);
+}
+
+.field-error {
+  margin: 0;
+  color: #a51332;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.submit-button {
+  width: fit-content;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #22a66c, #1b8657);
+  color: #ffffff;
+  padding: 0.62rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(27, 134, 87, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(27, 134, 87, 0.36);
+}
+
+.submit-button:disabled {
+  background: #9eabb9;
+  cursor: not-allowed;
+  box-shadow: none;
+}

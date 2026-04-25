@@ -1,0 +1,50 @@
+<section class="reservation-form-container">
+  <h2>Crear reserva</h2>
+
+  <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="reservation-form">
+    <div class="field">
+      <label for="nombreCliente">Nombre del cliente</label>
+      <input id="nombreCliente" type="text" formControlName="nombreCliente" />
+      @if (reservationForm.controls.nombreCliente.touched && reservationForm.controls.nombreCliente.invalid) {
+        <p class="field-error">El nombre del cliente es obligatorio.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="fecha">Fecha</label>
+      <input id="fecha" type="date" formControlName="fecha" />
+      @if (reservationForm.controls.fecha.touched && reservationForm.controls.fecha.invalid) {
+        <p class="field-error">La fecha es obligatoria.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="hora">Hora</label>
+      <input id="hora" type="time" formControlName="hora" />
+      @if (reservationForm.controls.hora.touched && reservationForm.controls.hora.invalid) {
+        <p class="field-error">La hora es obligatoria.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="servicio">Servicio</label>
+      <select id="servicio" formControlName="servicio">
+        <option value="">Selecciona un servicio</option>
+        @for (service of availableServices; track service) {
+          <option [value]="service">{{ service }}</option>
+        }
+      </select>
+      @if (reservationForm.controls.servicio.touched && reservationForm.controls.servicio.invalid) {
+        <p class="field-error">El servicio es obligatorio.</p>
+      }
+    </div>
+
+    <button type="submit" class="submit-button" [disabled]="isSaving()">
+      {{ isSaving() ? 'Guardando...' : 'Guardar reserva' }}
+    </button>
+  </form>
+
+  @if (showErrorToast()) {
+    <app-toast-message [message]="errorMessage()" (closed)="closeToast()"></app-toast-message>
+  }
+</section>
